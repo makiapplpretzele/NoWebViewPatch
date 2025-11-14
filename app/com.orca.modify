@@ -1,0 +1,59 @@
+
+/*
+if (packageName == "com.facebook.orca") {
+    val viewGroupClass =
+        XposedHelpers.findClass("android.view.View", lpparam?.classLoader)
+
+
+    val callback = object : XC_MethodHook() {
+        override fun afterHookedMethod(param: MethodHookParam?) {
+            if (param?.thisObject is View) {
+                if ((param.thisObject as View).contentDescription.toString().lowercase()
+                        .run {
+                            (contains("active now") || contains("story") || contains("unread story") ||
+                                    contains("text note") || contains("stories") || contains("notifications") ||
+                                    contains("facebook app")) && !(contains("chats") || contains("tab 1 of"))
+                        }
+                ) {
+
+                    val view = (param.thisObject as View)
+
+                    val isActiveChip = view.contentDescription.toString().lowercase().run {
+                        contains("active now") || contains("story") || contains("unread story") || contains("text note")
+                    }
+
+                    if (isActiveChip) {
+                        view.visibility = View.GONE
+
+                        if(view.parent is View) {
+                            (view.parent as View).visibility = View.GONE
+                            if(view.parent.parent is View) {
+                                (view.parent.parent as View).visibility = View.GONE
+                            }
+                        }
+
+                    } else {
+                        view.isClickable = false
+
+                        view.layout(0, 0, 0, 0)
+                    }
+                }
+            }
+        }
+    }
+
+    XposedBridge.hookAllMethods(viewGroupClass, "requestLayout", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setClipBounds", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setStateDescription", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setContentDescription", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setLayout", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setX", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setAnimation", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "startAnimation", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setId", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "isDirty", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setTag", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "setY", callback)
+    XposedBridge.hookAllMethods(viewGroupClass, "onLayout", callback)
+}
+*/
